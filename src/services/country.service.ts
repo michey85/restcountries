@@ -50,7 +50,7 @@ class CountryService {
       if (!c.currencies) return false;
       return Object.entries(c.currencies).some(
         ([key, val]) =>
-          key.toLowerCase().includes(lower) ||
+          key.toLowerCase() === lower ||
           val.name.toLowerCase().includes(lower)
       );
     });
@@ -72,7 +72,7 @@ class CountryService {
       if (!c.languages) return false;
       return Object.entries(c.languages).some(
         ([key, val]) =>
-          key.toLowerCase().includes(lower) ||
+          key.toLowerCase() === lower ||
           val.toLowerCase().includes(lower)
       );
     });
