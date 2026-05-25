@@ -5,8 +5,8 @@ const router = Router();
 
 // GET /alpha?codes=us,gb,de
 router.get('/', (req, res, next) => {
-  const raw = req.query.codes as string | undefined;
-  if (!raw) return next({ status: 400, message: 'Bad Request' });
+  const raw = req.query.codes;
+  if (!raw || typeof raw !== 'string') return next({ status: 400, message: 'Bad Request' });
   const codes = raw.split(',').map(c => c.trim()).filter(Boolean);
   const results = countryService.getByCodes(codes);
   if (!results.length) return next({ status: 404, message: 'Not Found' });
