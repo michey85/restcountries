@@ -15,19 +15,18 @@ export function fieldFilter(
   res: Response,
   next: NextFunction
 ): void {
-  if (!req.query.fields) {
-    next();
-    return;
-  }
-
-  const fields = (req.query.fields as string)
-    .split(',')
+  const raw = req.query.fields;
+  if (!raw) { next(); return; }
+  const fields = (Array.isArray(raw) ? raw.flatMap(f => f.split(',')) : raw.split(','))
     .map(f => f.trim())
     .filter(Boolean);
 
   const originalJson = res.json.bind(res);
 
   res.json = function (data: unknown): Response {
+    if (res.statusCode >= 400) {
+      return originalJson(data);
+    }
     if (Array.isArray(data)) {
       return originalJson(
         data.map(item => pick(item as Record<string, unknown>, fields))
