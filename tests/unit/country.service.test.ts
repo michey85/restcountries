@@ -84,4 +84,106 @@ describe('CountryService', () => {
       expect(result.length).toBe(1);
     });
   });
+
+  describe('getByCurrency', () => {
+    it('finds Eurozone countries by currency code', () => {
+      const result = countryService.getByCurrency('eur');
+      expect(result.length).toBeGreaterThan(0);
+      expect(result.every(c => c.currencies && 'EUR' in c.currencies)).toBe(true);
+    });
+
+    it('returns empty array for unknown currency', () => {
+      expect(countryService.getByCurrency('zzz')).toEqual([]);
+    });
+  });
+
+  describe('getByDemonym', () => {
+    it('finds Germany by demonym "German"', () => {
+      const result = countryService.getByDemonym('German');
+      expect(result.length).toBeGreaterThan(0);
+      const names = result.map(c => c.name.common);
+      expect(names).toContain('Germany');
+    });
+
+    it('returns empty array for unknown demonym', () => {
+      expect(countryService.getByDemonym('Zzznomatch')).toEqual([]);
+    });
+  });
+
+  describe('getByLanguage', () => {
+    it('finds German-speaking countries', () => {
+      const result = countryService.getByLanguage('german');
+      expect(result.length).toBeGreaterThan(0);
+      const names = result.map(c => c.name.common);
+      expect(names).toContain('Germany');
+      expect(names).toContain('Austria');
+    });
+
+    it('returns empty array for unknown language', () => {
+      expect(countryService.getByLanguage('zzznolang')).toEqual([]);
+    });
+  });
+
+  describe('getByCapital', () => {
+    it('finds Germany by capital Berlin', () => {
+      const result = countryService.getByCapital('berlin');
+      expect(result.length).toBe(1);
+      expect(result[0].name.common).toBe('Germany');
+    });
+
+    it('returns empty array for unknown capital', () => {
+      expect(countryService.getByCapital('zzztown')).toEqual([]);
+    });
+  });
+
+  describe('getByRegion', () => {
+    it('returns all European countries', () => {
+      const result = countryService.getByRegion('europe');
+      expect(result.length).toBeGreaterThan(0);
+      expect(result.every(c => c.region.toLowerCase() === 'europe')).toBe(true);
+    });
+
+    it('returns empty array for unknown region', () => {
+      expect(countryService.getByRegion('zzzregion')).toEqual([]);
+    });
+  });
+
+  describe('getBySubregion', () => {
+    it('finds Western European countries', () => {
+      const result = countryService.getBySubregion('western europe');
+      expect(result.length).toBeGreaterThan(0);
+      expect(result.every(c => c.subregion?.toLowerCase() === 'western europe')).toBe(true);
+    });
+
+    it('returns empty array for unknown subregion', () => {
+      expect(countryService.getBySubregion('zzzsubregion')).toEqual([]);
+    });
+  });
+
+  describe('getByTranslation', () => {
+    it('finds Germany via German translation "Deutschland"', () => {
+      const result = countryService.getByTranslation('deutschland');
+      expect(result.length).toBeGreaterThan(0);
+      const names = result.map(c => c.name.common);
+      expect(names).toContain('Germany');
+    });
+
+    it('returns empty array for unknown translation', () => {
+      expect(countryService.getByTranslation('zzztranslation')).toEqual([]);
+    });
+  });
+
+  describe('getByIndependent', () => {
+    it('returns independent countries', () => {
+      const result = countryService.getByIndependent(true);
+      expect(result.length).toBeGreaterThan(0);
+      expect(result.every(c => c.independent === true)).toBe(true);
+    });
+
+    it('returns non-independent territories', () => {
+      const result = countryService.getByIndependent(false);
+      expect(result.length).toBeGreaterThan(0);
+      expect(result.every(c => c.independent === false)).toBe(true);
+    });
+  });
 });
