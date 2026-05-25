@@ -36,8 +36,8 @@ export interface Maps {
 }
 
 export interface PostalCode {
-  format?: string;
-  regex?: string;
+  format: string | null;
+  regex: string | null;
 }
 
 export interface CapitalInfo {
