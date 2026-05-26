@@ -20,7 +20,7 @@ export interface CountryV2RegionalBloc {
 
 export interface CountryV2 {
   name: string;
-  topLevelDomain?: string[];
+  topLevelDomain: string[];
   alpha2Code: string;
   alpha3Code: string;
   callingCodes: string[];
@@ -30,7 +30,7 @@ export interface CountryV2 {
   subregion?: string;
   population: number;
   latlng?: [number, number];
-  demonym?: string;
+  demonym: string;
   area?: number;
   gini?: number;
   timezones: string[];
@@ -40,7 +40,8 @@ export interface CountryV2 {
   currencies?: CountryV2Currency[];
   languages: CountryV2Language[];
   translations: Record<string, string>;
-  flag?: string;
+  flag: string;
   regionalBlocs?: CountryV2RegionalBloc[];
   cioc?: string;
+  independent?: boolean;
 }
