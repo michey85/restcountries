@@ -142,3 +142,48 @@ describe('GET /v2/capital/:capital', () => {
     expect(res.status).toBe(404);
   });
 });
+
+describe('GET /v2/region/:region', () => {
+  it('returns European countries', async () => {
+    const res = await request(app).get('/v2/region/europe');
+    expect(res.status).toBe(200);
+    expect(res.body.some((c: { name: string }) => c.name === 'Germany')).toBe(true);
+  });
+
+  it('returns 404 for unknown region', async () => {
+    const res = await request(app).get('/v2/region/zzznoregion');
+    expect(res.status).toBe(404);
+  });
+});
+
+describe('GET /v2/subregion/:subregion', () => {
+  it('returns Central European countries', async () => {
+    const res = await request(app).get('/v2/subregion/central%20europe');
+    expect(res.status).toBe(200);
+    expect(res.body.some((c: { name: string }) => c.name === 'Germany')).toBe(true);
+  });
+
+  it('returns 404 for unknown subregion', async () => {
+    const res = await request(app).get('/v2/subregion/zzznosubregion');
+    expect(res.status).toBe(404);
+  });
+});
+
+describe('GET /v2/callingcode/:callingcode', () => {
+  it('finds Germany by calling code 49', async () => {
+    const res = await request(app).get('/v2/callingcode/49');
+    expect(res.status).toBe(200);
+    expect(res.body.some((c: { name: string }) => c.name === 'Germany')).toBe(true);
+  });
+
+  it('v2 callingCodes field is an array of strings', async () => {
+    const res = await request(app).get('/v2/callingcode/49');
+    expect(Array.isArray(res.body[0].callingCodes)).toBe(true);
+    expect(typeof res.body[0].callingCodes[0]).toBe('string');
+  });
+
+  it('returns 404 for unknown calling code', async () => {
+    const res = await request(app).get('/v2/callingcode/9999');
+    expect(res.status).toBe(404);
+  });
+});
