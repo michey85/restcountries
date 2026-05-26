@@ -17,8 +17,14 @@ export function fieldFilter(
 ): void {
   const raw = req.query.fields;
   if (!raw) { next(); return; }
-  const fields = (Array.isArray(raw) ? raw.flatMap(f => f.split(',')) : raw.split(','))
-    .map(f => f.trim())
+  const fields = (
+    Array.isArray(raw)
+      ? (raw as unknown[]).filter((f): f is string => typeof f === 'string').flatMap(f => f.split(','))
+      : typeof raw === 'string'
+        ? raw.split(',')
+        : []
+  )
+    .map((f: string) => f.trim())
     .filter(Boolean);
 
   const originalJson = res.json.bind(res);
