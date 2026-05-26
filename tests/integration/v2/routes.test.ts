@@ -84,3 +84,61 @@ describe('GET /v2/alpha?codes=', () => {
     expect(res.status).toBe(400);
   });
 });
+
+describe('GET /v2/currency/:currency', () => {
+  it('finds Eurozone countries by code EUR', async () => {
+    const res = await request(app).get('/v2/currency/eur');
+    expect(res.status).toBe(200);
+    expect(res.body.some((c: { name: string }) => c.name === 'Germany')).toBe(true);
+  });
+
+  it('v2 currencies field is an array', async () => {
+    const res = await request(app).get('/v2/currency/eur');
+    expect(Array.isArray(res.body[0].currencies)).toBe(true);
+    expect(res.body[0].currencies[0]).toHaveProperty('code');
+    expect(res.body[0].currencies[0]).toHaveProperty('name');
+    expect(res.body[0].currencies[0]).toHaveProperty('symbol');
+  });
+
+  it('returns 404 for unknown currency', async () => {
+    const res = await request(app).get('/v2/currency/ZZZNOTREAL');
+    expect(res.status).toBe(404);
+  });
+});
+
+describe('GET /v2/lang/:language', () => {
+  it('finds Germany by iso639_2 "deu"', async () => {
+    const res = await request(app).get('/v2/lang/deu');
+    expect(res.status).toBe(200);
+    expect(res.body.some((c: { name: string }) => c.name === 'Germany')).toBe(true);
+  });
+
+  it('finds Germany by iso639_1 "de"', async () => {
+    const res = await request(app).get('/v2/lang/de');
+    expect(res.status).toBe(200);
+    expect(res.body.some((c: { name: string }) => c.name === 'Germany')).toBe(true);
+  });
+
+  it('returns 404 for unknown language', async () => {
+    const res = await request(app).get('/v2/lang/zzznolang');
+    expect(res.status).toBe(404);
+  });
+});
+
+describe('GET /v2/capital/:capital', () => {
+  it('finds Germany by capital "berlin"', async () => {
+    const res = await request(app).get('/v2/capital/berlin');
+    expect(res.status).toBe(200);
+    expect(res.body[0].name).toBe('Germany');
+  });
+
+  it('v2 capital is a plain string', async () => {
+    const res = await request(app).get('/v2/capital/berlin');
+    expect(typeof res.body[0].capital).toBe('string');
+  });
+
+  it('returns 404 for unknown capital', async () => {
+    const res = await request(app).get('/v2/capital/zzznomatch');
+    expect(res.status).toBe(404);
+  });
+});
