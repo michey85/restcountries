@@ -29,14 +29,14 @@ export interface CountryV2 {
   region: string;
   subregion?: string;
   population: number;
-  latlng?: [number, number];
+  latlng?: number[];
   demonym: string;
   area?: number;
-  gini?: number;
+  gini?: number | null;
   timezones: string[];
   borders?: string[];
   nativeName?: string;
-  numericCode?: string;
+  numericCode?: string | number;
   currencies?: CountryV2Currency[];
   languages: CountryV2Language[];
   translations: Record<string, string>;
@@ -44,4 +44,6 @@ export interface CountryV2 {
   regionalBlocs?: CountryV2RegionalBloc[];
   cioc?: string;
   independent?: boolean;
+  flags?: { svg?: string; png?: string };
+  maps?: { gmaps?: string; openstreetmap?: string };
 }

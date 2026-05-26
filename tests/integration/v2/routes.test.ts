@@ -54,13 +54,20 @@ describe('GET /v2/alpha/:code', () => {
   it('finds Germany by alpha2Code "de"', async () => {
     const res = await request(app).get('/v2/alpha/de');
     expect(res.status).toBe(200);
-    expect(res.body[0].name).toBe('Germany');
+    expect(res.body.name).toBe('Germany');
   });
 
   it('finds Germany by alpha3Code "DEU"', async () => {
     const res = await request(app).get('/v2/alpha/DEU');
     expect(res.status).toBe(200);
-    expect(res.body[0].name).toBe('Germany');
+    expect(res.body.name).toBe('Germany');
+  });
+
+  it('returns a single object (not an array)', async () => {
+    const res = await request(app).get('/v2/alpha/de');
+    expect(res.status).toBe(200);
+    expect(Array.isArray(res.body)).toBe(false);
+    expect(res.body.name).toBe('Germany');
   });
 
   it('returns 404 for unknown code', async () => {

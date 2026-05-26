@@ -13,11 +13,11 @@ router.get('/', (req, res, next) => {
   res.json(results);
 });
 
-// GET /alpha/:code
+// GET /alpha/:code — v2 returns a single object (not an array)
 router.get('/:code', (req, res, next) => {
   const results = countryService.getByCode(req.params.code);
   if (!results.length) return next({ status: 404, message: 'Not Found' });
-  res.json(results);
+  res.json(results[0]);
 });
 
 export default router;
