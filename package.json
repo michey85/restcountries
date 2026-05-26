@@ -5,8 +5,12 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
+    "dev:v2": "tsx watch src/v2/server.ts",
+    "dev:v3.1": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
+    "start:v2": "node dist/v2/server.js",
+    "start:v3.1": "node dist/server.js",
     "test": "vitest run",
     "test:watch": "vitest"
   },
